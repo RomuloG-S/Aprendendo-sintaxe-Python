@@ -128,7 +128,7 @@ def item_especifico(id:int):
 #tem que inserir o parametro e usar o model como modelo mesmo, igual usar int ou str
 #e como é um post, os dados vão ser inseridos no swagger
 def produto_model(produto: ProdutoCreate, status_code=201, response_model=ProdutoResponse):
-    return {"Mensagem": "Produto criado", "Produto": produto}
+    return {"Mensagem": "Produto criado", "Produto": produto, "id": response_model}
 
 
 #usado para definir e diminuir a rota

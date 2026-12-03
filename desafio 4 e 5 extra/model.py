@@ -5,6 +5,7 @@ class ProdutoCreate(BaseModel):
     preco:int = Field(gt=0)
     categoria:str
     em_estoque:bool = True
+    descricao:str | None = None
 
 class ProdutoResponse(ProdutoCreate):
     id:int

@@ -6,6 +6,7 @@ class ProdutoCreate(BaseModel):
     categoria:str
     em_estoque:bool = True
     descricao:str | None = None
+    
 
 class ProdutoResponse(ProdutoCreate):
     id:int

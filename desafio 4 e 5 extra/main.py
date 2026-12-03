@@ -123,12 +123,17 @@ def item_especifico(id:int):
             #status 404 Not Found
                         status_code=404, detail="Produto não encontrado"
                     )
+banco_de_ids = []
 
-@app.post("/produtos")
+@app.post("/produtos", response_model=ProdutoResponse, status_code=201)
 #tem que inserir o parametro e usar o model como modelo mesmo, igual usar int ou str
 #e como é um post, os dados vão ser inseridos no swagger
-def produto_model(produto: ProdutoCreate, status_code=201, response_model=ProdutoResponse):
-    return {"Mensagem": "Produto criado", "Produto": produto, "id": response_model}
+#sem banco de dados, criado a lista "banco_de_ids" para adicionar ids
+def produto_model(produto: ProdutoCreate):
+    novo_id = len(banco_de_ids) + 1
+    banco_de_ids.append(novo_id)
+    #model_dump serve para transformar o objeto do pydantic que no caso era uma classe em um dicionario para poder entrar no return
+    return {**produto.model_dump(), "id": novo_id}
 
 
 #usado para definir e diminuir a rota

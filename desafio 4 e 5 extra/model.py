@@ -1,12 +1,8 @@
 from pydantic import BaseModel, Field
 
-class ProdutoCreate(BaseModel):
-    nome:str = Field(min_length=3, max_length=50)
-    preco:int = Field(gt=0)
-    categoria:str
-    em_estoque:bool = True
-    descricao:str | None = None
-    
+class ProdutoC(BaseModel):
+    nome:str = Field(min_length=1, max_length=50)
+    preço:int = Field(gt=1)
+    descrição:str | None = None
+    em_estoque:bool = True | False
 
-class ProdutoResponse(ProdutoCreate):
-    id:int

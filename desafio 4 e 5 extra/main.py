@@ -1,10 +1,10 @@
 from typing import Annotated
 from fastapi import FastAPI, APIRouter, HTTPException, status, Path
-from model import ProdutoCreate, ProdutoResponse
+from model import ProdutoC
 
 #definindo as rotas, calculadora e rota produto
 calculadora = APIRouter(prefix = "/calculadora", tags = ["calculadora"])
-produto = APIRouter(prefix="/produto", tags = ["produto"])
+produto = APIRouter(prefix= "/produto", tags = ["produto"])
 #criando o app, é a base e só se cria uma vez
 app = FastAPI()
 
@@ -125,17 +125,16 @@ def item_especifico(id:int):
                     )
 banco_de_ids = []
 
-@app.post("/produtos", response_model=ProdutoResponse, status_code=201)
 #tem que inserir o parametro e usar o model como modelo mesmo, igual usar int ou str
 #e como é um post, os dados vão ser inseridos no swagger
 #sem banco de dados, criado a lista "banco_de_ids" para adicionar ids
-def produto_model(produto: ProdutoCreate):
-    novo_id = len(banco_de_ids) + 1
-    banco_de_ids.append(novo_id)
-    #model_dump serve para transformar o objeto do pydantic que no caso era uma classe em um dicionario para poder entrar no return
-    return {**produto.model_dump(), "id": novo_id}
+#model_dump serve para transformar o objeto do pydantic
+#que no caso era uma classe em um dicionario para poder entrar no return
+@produto.post("/Criar")
+def criar_produto(ProdutoCriado:ProdutoC):
+    return {**ProdutoCriado.model_dump()}
 
 
 #usado para definir e diminuir a rota
-app.include_router(calculadora)
 app.include_router(produto)
+app.include_router(calculadora)
